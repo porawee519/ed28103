@@ -64,10 +64,11 @@ a{color:var(--link)}a:hover{color:var(--purple)}
 .tiles svg{width:40px;height:40px;flex:none}
 .tiles a:nth-child(1){background:linear-gradient(170deg,#d7ec86,#ffe795)}.tiles a:nth-child(2){background:linear-gradient(170deg,#ffe795,#dcbfe0)}
 .tiles a:nth-child(3){background:linear-gradient(170deg,#a5dcf5,#d9c5e6)}.tiles a:nth-child(4){background:linear-gradient(170deg,#ffe08a,#8fd8f0)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 28px;padding:0;margin:0;list-style:none}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px;padding:0;margin:0;list-style:none}
 .card{display:flex;flex-direction:column}
 .card .pic{display:block;background:#eef5fa;position:relative;border-bottom:3px solid var(--cyan)}
-.card .pic svg{display:block;width:100%;height:auto}
+.card .pic{overflow:hidden}.card .pic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .35s}.card a.pic:hover img{transform:scale(1.04)}@media(prefers-reduced-motion:reduce){.card .pic img{transition:none}}
+.gamecover{margin:0 0 22px}.gamecover img{display:block;width:100%;height:auto;border-radius:6px}.gamecover figcaption{color:var(--mute);font-size:14px;margin-top:6px}.acover{display:block;width:100%;height:auto;border-radius:4px;margin-bottom:18px}@media print{.gamecover,.acover{display:none}}
 .card .num{position:absolute;left:0;bottom:0;background:var(--navy);color:#fff;font:800 24px/1 var(--head);padding:9px 14px}
 .card h3{margin:12px 0 2px;font:700 20px/1.35 var(--head)}.card h3 a{color:var(--purple);text-decoration:none}.card h3 a:hover{text-decoration:underline}
 .card p{margin:0;line-height:1.55}.card .when{color:var(--mute);font-size:15px;margin-top:6px}
