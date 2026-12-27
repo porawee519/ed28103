@@ -177,4 +177,4 @@ const fromHash=()=>S.findIndex(s=>'#'+s.id===location.hash);
 addEventListener('hashchange',()=>{const i=fromHash();if(i>=0)go(i)});
 const ro=new ResizeObserver(draw);ro.observe($('g'));
 go(Math.max(0,fromHash()));
-}</script></body></html>
+}</script><script src="assets/laser.js"></script></body></html>
