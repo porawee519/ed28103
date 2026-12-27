@@ -17,9 +17,9 @@ a{color:var(--link)}a:hover{color:var(--purple)}
 .top{background:var(--navy);color:#fff;font:600 14px/1.4 var(--head);font-stretch:80%}
 .top .in{display:flex;justify-content:flex-end;gap:6px 26px;flex-wrap:wrap;padding-block:10px}
 .brandbar{background:#fff;border-bottom:4px solid var(--cyan)}
-.brandbar .in{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;padding-block:20px}
+.brandbar .in{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;padding-block:14px}
 .brand{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--navy)}
-.brand svg{width:62px;height:62px;flex:none}
+.brand img{width:auto;height:88px;flex:none}
 .brand span{border-left:2px solid var(--cyan);padding-left:16px;font:700 27px/1.15 var(--head);font-stretch:85%}
 .brand small{display:block;font-weight:600;font-size:14px;line-height:1.5;color:var(--deep)}
 .search{position:relative;display:flex;width:min(360px,100%)}
@@ -153,7 +153,7 @@ details.key>div{padding:6px 18px 14px}
 .foot{background:var(--navy);color:#d9e7f2;font-size:15px}.foot .in{padding-block:26px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}.foot a{color:#fff}.foot p{margin:0}
 @media(max-width:960px){.hero,.two{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.aside{position:static;order:-1}.aside .tabh{margin-top:18px}.two{gap:0}.c4,.c5{--c:3}}
 @media(max-width:680px){body{font-size:16.5px}.in,.sheet{padding-inline:16px}.hero{margin-inline:-16px}.stage{padding:24px 16px}.side{padding:24px 16px}
-.brandbar .in{flex-direction:column;align-items:stretch;padding-block:14px}.brand svg{width:50px;height:50px}.brand span{font-size:23px}.search{width:100%}
+.brandbar .in{flex-direction:column;align-items:stretch;padding-block:14px}.brand img{height:72px}.brand span{font-size:23px}.search{width:100%}
 .menu{display:block;width:100%;background:none;border:0;color:#fff;font:700 17px/1.3 var(--head);padding:13px 0;text-align:left;cursor:pointer}
 .main a{display:none;width:100%;border-top:1px solid #ffffff33;margin:0!important;padding-inline:4px}.main.open a{display:block}
 .demo,.score,.stats{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}.tiles a{padding:12px;font-size:16px}.tiles svg{width:32px;height:32px}
