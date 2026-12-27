@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอนิเมชัน เห็นภาพลิมิต | แคลคูลัส 1</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1626);--ink:light-dark(#14213d,#eef2fa);--head:light-dark(#711471,#711471);--soft:light-dark(#e9eff9,#1b2842);--rule:light-dark(#8390a8,#7787a5);--curve:light-dark(#14213d,#eef2fa);--L:light-dark(#1261c4,#6db0ff);--R:light-dark(#c24a00,#ff9d57);--key:light-dark(#fff0b8,#4a3b08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Sarabun,"TH Sarabun New","Leelawadee UI",Thonburi,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+header{background:var(--head);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px 20px}
+h1{font-size:24px;line-height:1.3;margin:0}
+nav{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+button{font:inherit;font-weight:600;min-height:44px;padding:6px 16px;border:0;border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--R);outline-offset:2px}
+button[aria-pressed=true]{background:var(--head);color:#fff}
+header button{background:transparent;color:#fff}
+header button[aria-pressed=true]{background:#fff;color:#711471}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;padding:14px 20px}
+#g{width:100%;height:100%;min-height:340px;display:block}
+.plot{position:relative;min-height:340px}.plot svg{position:absolute;inset:0}
+aside{display:flex;flex-direction:column;gap:9px}
+#q{font-size:22px;line-height:1.45;font-weight:600;margin:0}#q span{display:inline-block}
+.fx{font-size:21px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:center}
+th,td{padding:2px 6px;border-bottom:1px solid var(--soft)}
+th{font-weight:600}.l{color:var(--L)}.r{color:var(--R)}
+tbody tr{cursor:pointer}tr.now{background:var(--soft);font-weight:700}
+.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:10px}
+.live div{background:var(--soft);border-radius:8px;padding:4px 12px;font-size:17px;line-height:1.3}
+.live b{display:block;font-size:28px;line-height:1.15;font-variant-numeric:tabular-nums}
+#ans{background:var(--key);border-radius:8px;padding:8px 14px;font-size:19px}
+#ans p{margin:0 0 4px}#ans p:last-child{margin:0}
+#show{background:var(--key)}
+[hidden]{display:none!important}
+.lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin-right:.3em}.lim small{font-size:.7em}
+.fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.25}.fr span:first-child{border-bottom:1.5px solid;padding:0 .2em}
+footer{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:0 20px 14px}
+footer label{display:flex;align-items:center;gap:10px;flex:1 1 130px}
+input[type=range]{flex:1;height:44px;accent-color:var(--R)}
+#play{background:var(--R);color:light-dark(#fff,#14213d);min-width:104px}
+.grp{display:flex;flex-wrap:wrap;gap:4px}
+#opt{display:flex;flex-wrap:wrap;gap:4px;align-items:center}#opt label{display:flex;gap:10px;align-items:center;width:100%}
+svg text{font-size:18px;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+@media(min-width:901px){body{height:100dvh;min-height:560px}main{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr)}aside{overflow-y:auto}}
+@media(max-width:900px){nav{order:3;flex:1 0 100%}header h1{flex:1}main{grid-template-columns:minmax(0,1fr)}.plot{height:min(52vh,420px)}#q{font-size:20px}}
+</style><style>@font-face{font-family:Sarabun;src:url(assets/fonts/sarabun-Regular.woff2);font-weight:400}@font-face{font-family:Sarabun;src:url(assets/fonts/sarabun-SemiBold.woff2);font-weight:600}@font-face{font-family:Sarabun;src:url(assets/fonts/sarabun-Bold.woff2);font-weight:700 800}@font-face{font-family:Sarabun;src:url(assets/fonts/sarabun-Italic.woff2);font-style:italic}.sitebar{display:flex;flex-wrap:wrap;gap:2px 24px;align-items:center;background:#003767;color:#fff;border-bottom:4px solid #00a4e4;padding:6px max(20px,calc((100vw - 1240px)/2 + 4vw));font-size:15px;line-height:1.6}.sitebar a{color:#fff;font-weight:600;padding:5px 0}.sitebar span{color:#cfe6f4}</style></head><body>
+<div class="sitebar"><a href="index.html">← แคลคูลัส 1 หน้าแรก</a><span>ใบงานที่ 3 แอนิเมชัน เห็นภาพลิมิต</span><a href="04-limit-slides.html">ต่อไป: สไลด์เรื่องลิมิต</a></div>
+<header><h1>เห็นภาพลิมิต</h1><nav id="nav" aria-label="ฉาก"></nav><button id="full">เต็มจอ</button></header>
+<main>
+<div class="plot"><svg id="g" role="img" aria-label="กราฟแสดงจุดเคลื่อนเข้าใกล้ x = a"></svg></div>
+<aside><p id="q"></p><div class="fx" id="fx"></div><div id="opt"></div>
+<div class="live" id="live"></div>
+<table><thead id="th"></thead><tbody id="tb"></tbody></table>
+<div id="ans" aria-live="polite" hidden></div></aside>
+</main>
+<footer><button id="play">เล่น</button><button id="step">เข้าใกล้อีกขั้น</button><button id="reset">เริ่มใหม่</button>
+<label for="u"><span>ไกล</span><input type="range" id="u" min="0" max="1" step="0.001" aria-label="ระยะห่างจาก a"><span>ใกล้</span></label>
+<div class="grp" id="side"></div><button id="zoom" aria-pressed="false">ซูมตามจุด</button><button id="show">ดูข้อสรุป</button></footer>
+<script>{
+const $=i=>document.getElementById(i),C={l:'var(--L)',r:'var(--R)'};
+const lim=(s,b)=>`<span class="lim"><span>lim</span><small>${s}</small></span>${b}`;
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const clean=v=>String(+v.toFixed(6)).replace('-','−');
+const same='ลิมิตซ้าย = ลิมิตขวา';
+const S=[
+{id:'slope',name:'ความชัน ณ จุดหนึ่ง',a:1,L:1,win:[-.6,2.7,-1.1,4.9],rows:[1,.5,.2,.01,.001],side:'r',zoom:1,slope:1,
+ f:x=>x*x,val:x=>x+1,head:'ความชัน PQ',
+ q:'ถ้า Q เลื่อนเข้าหา P เรื่อย ๆ |ความชันของเส้นตัด PQ |จะเข้าใกล้ค่าใด',
+ fx:()=>`y = x² , P(1, 1) , ความชัน PQ = ${fr('x² − 1','x − 1')}`,
+ ans:()=>`<p>ความชันเข้าใกล้ <b>2</b> เส้นตัดจึงเข้าใกล้เส้นสัมผัส (เส้นประ)</p><p>แทน x = 1 ตรง ๆ ไม่ได้ เพราะได้ ${fr('0','0')} แต่ ${lim('x→1',fr('x² − 1','x − 1'))} = 2</p>`},
+{id:'hole',name:'กราฟที่มีรู',a:1,L:2,win:[-1.2,3.2,-.5,4.3],rows:[.5,.1,.01,.001],side:'b',zoom:1,
+ f:x=>x+1,val:x=>x+1,head:'f(x)',dots:()=>[[2,0]],
+ q:'f(1) ไม่นิยาม |แล้วเมื่อ x เข้าใกล้ 1 |ค่า f(x) เข้าใกล้ค่าใด',
+ fx:()=>`f(x) = ${fr('x² − 1','x − 1')}`,
+ ans:()=>`<p>ทั้งสองข้างเข้าใกล้ <b>2</b> แม้กราฟจะมีรูที่ (1, 2)</p><p>${lim('x→1','f(x)')} = 2 แต่ f(1) ไม่นิยาม</p>`},
+{id:'value',name:'ลิมิตกับค่า f(a)',a:1.5,L:2,win:[-.4,3.1,-.4,3.8],rows:[.5,.1,.01,.001],side:'b',approx:1,
+ f:x=>.4*(x-1.5)**2+2-.3*(x-1.5),head:'f(x)',
+ dots:()=>[[[2,1]],[[2,0]],[[2,0],[3,1]]][st.c],
+ q:'ถ้าเปลี่ยนเฉพาะค่าที่จุด a |ลิมิตจะเปลี่ยนไปด้วยหรือไม่',
+ fx:()=>'a = 1.5 : '+['f(a) = 2','f(a) ไม่นิยาม','f(a) = 3'][st.c],
+ ans:()=>`<p><b>ไม่เปลี่ยน</b> ทั้งสามกรณี ${lim('x→a','f(x)')} = 2</p><p>ลิมิตดูค่ารอบ ๆ a โดยไม่สนใจค่าที่ x = a</p>`},
+{id:'sides',name:'ลิมิตซ้ายและขวา',a:2,L:2,win:[-.5,4.2,-.5,4.2],rows:[.5,.1,.01,.001],side:'b',
+ f:(x,r)=>r?st.k+.3*(x-2):.5*x,head:'f(x)',dots:()=>st.k===1?[[1,1]]:[[1,0],[st.k,1]],
+ q:'เข้าหา x = 2 จากซ้ายและจากขวา |ได้ค่าเดียวกันหรือไม่',
+ fx:()=>'ลองเลื่อนกราฟฝั่งขวาให้มาต่อกับฝั่งซ้าย',
+ ans:()=>`<p><span class="l">${lim('x→2⁻','f(x)')} = 1</span> &emsp; <span class="r">${lim('x→2⁺','f(x)')} = ${st.k}</span></p><p>${st.k===1?`${same} จึงได้ ${lim('x→2','f(x)')} = <b>1</b>`:`ไม่เท่ากัน ${lim('x→2','f(x)')} จึง<b>หาค่าไม่ได้</b>`}</p>`}];
+const U0=.301,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let st={s:0,u:0,c:1,k:3,side:'r',zoom:false,show:false,max:0},goal=null,rate=0,last=0;
+const cur=()=>S[st.s];
+const dist=()=>{const d=10**(-3*st.u);return +d.toPrecision(2)};
+const uOf=d=>-Math.log10(d)/3;
+const V=(s,x,r)=>{const v=(s.val||s.f)(x,r);return s.approx?'≈ '+v.toFixed(4):clean(v)};
+const sides=()=>st.side==='b'?['l','r']:[st.side];
+const nice=w=>{const p=10**Math.floor(Math.log10(w/5)),m=w/5/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p};
+
+function draw(){
+ const s=cur(),g=$('g'),W=g.clientWidth,H=g.clientHeight;if(!W||!H)return;
+ const d=dist(),z=st.zoom&&s.zoom?Math.min(1,1.4*10**(-3*st.u)):1;
+ const [x0,x1,y0,y1]=s.win.map((v,i)=>{const c=i<2?s.a:s.L;return c+(v-c)*z});
+ const m={l:58,r:14,t:14,b:36},X=x=>m.l+(x-x0)/(x1-x0)*(W-m.l-m.r),Y=y=>H-m.b-(y-y0)/(y1-y0)*(H-m.t-m.b);
+ const ax=Math.min(Math.max(0,x0),x1),ay=Math.min(Math.max(0,y0),y1);
+ const ln=(a,b,c,e,col,w=2,ex='')=>`<line x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(e)}" stroke="${col}" stroke-width="${w}" ${ex}/>`;
+ const dot=(x,y,col,full=1,r=8)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${full?col:'var(--bg)'}" stroke="${col}" stroke-width="3"/>`;
+ const tx=(px,py,t,col='var(--ink)',an='middle',w=400)=>`<text x="${px}" y="${py}" text-anchor="${an}" font-weight="${w}" style="fill:${col}">${t}</text>`;
+ let lab='';let o='<defs><clipPath id="cp"><rect x="'+m.l+'" y="'+m.t+'" width="'+(W-m.l-m.r)+'" height="'+(H-m.t-m.b)+'"/></clipPath></defs>';
+ const tick=(lo,hi)=>{const h=z===1?1:nice(hi-lo),n=[];for(let i=Math.ceil(lo/h);i*h<=hi;i++)n.push(+(i*h).toFixed(7));return n};
+ let T=tick(x0,x1);if(s.id==='value')T=[1.5];
+ for(const t of T){if(t===0&&z===1)continue;o+=ln(t,y0,t,y1,'var(--soft)',1.5);lab+=tx(X(t),Y(ay)+24,clean(t))}
+ for(const t of tick(y0,y1)){if(t===0&&z===1)continue;o+=ln(x0,t,x1,t,'var(--soft)',1.5);lab+=tx(X(ax)-12,Y(t)+6,clean(t),'var(--ink)','end')}
+ o+=ln(x0,ay,x1,ay,'var(--rule)')+ln(ax,y0,ax,y1,'var(--rule)')+tx(X(x1)-4,Y(ay)-10,'x','var(--ink)','end')+tx(X(ax)+12,m.t+14,'y','var(--ink)','start');
+ o+='<g clip-path="url(#cp)">';
+ const path=(a,b,r)=>{let p='';for(let i=0;i<=120;i++){const x=a+(b-a)*i/120;p+=(i?'L':'M')+X(x).toFixed(2)+' '+Y(s.f(x,r)).toFixed(2)}return `<path d="${p}" fill="none" stroke="var(--curve)" stroke-width="4"/>`};
+ o+=path(x0,s.a,0)+path(s.a,x1,1);
+ if(s.slope){
+  if(st.show)o+=ln(x0,2*x0-1,x1,2*x1-1,'var(--curve)',3,'stroke-dasharray="9 7"');
+  for(const k of sides()){const x=s.a+(k==='r'?d:-d),n=x+1,y=x*x,l=t=>1+n*(t-1);
+   o+=ln(1,1,x,1,C[k],2,'stroke-dasharray="4 5"')+ln(x,1,x,y,C[k],2,'stroke-dasharray="4 5"')+ln(x0,l(x0),x1,l(x1),C[k],3.5)}
+  for(const k of sides()){const x=s.a+(k==='r'?d:-d),e=k==='r';o+=dot(x,x*x,C[k])+tx(X(x)+(e?16:-16),Y(x*x)+(e?8:-10),'Q',C[k],e?'start':'end',700)}
+  o+=dot(1,1,'var(--curve)')+tx(X(1)-6,Y(1)-18,'P','var(--ink)','end',700);
+ }else{
+  o+=ln(s.a,y0,s.a,y1,'var(--rule)',1.5,'stroke-dasharray="3 6"');
+  for(const k of sides()){const r=k==='r',x=s.a+(r?d:-d),y=s.f(x,r);
+   o+=ln(x,ay,x,y,C[k],2.5,'stroke-dasharray="7 5"')+ln(x,y,ax,y,C[k],2.5,'stroke-dasharray="7 5"')+dot(x,ay,C[k],1,6)+dot(ax,y,C[k],1,6)+dot(x,y,C[k])}
+  // วาดจุดของฟังก์ชันทับจุดเคลื่อนที่ เพื่อให้เห็นว่า x ไม่เคยเท่ากับ a
+  for(const [y,full] of s.dots())o+=dot(s.a,y,'var(--curve)',full,7);
+ }
+ g.innerHTML=o+'</g>'+lab;
+}
+function panel(){
+ const s=cur(),d=dist(),x=k=>s.a+(k==='r'?d:-d);
+ $('live').innerHTML=sides().map(k=>`<div class="${k}">x = ${clean(x(k))}<b>${V(s,x(k),k==='r')}</b></div>`).join('');
+ $('tb').innerHTML=s.rows.map(e=>{const seen=st.max>=uOf(e)-1e-6,c=k=>{const p=s.a+(k==='r'?e:-e);return `<td class="${k}">${clean(p)}</td><td class="${k}">${seen?V(s,p,k==='r'):'?'}</td>`};return `<tr data-d="${e}" class="${d===e?'now':''}">${sides().map(c).join('')}</tr>`}).join('');
+ $('u').value=st.u;$('play').textContent=goal!==null?'หยุด':'เล่น';
+ $('step').disabled=st.u>=1;
+}
+function full(){
+ const s=cur();
+ $('nav').innerHTML=S.map((e,i)=>`<button data-i="${i}" aria-pressed="${i===st.s}">${i+1}. ${e.name}</button>`).join('');
+ $('q').innerHTML=s.q.split('|').map(t=>`<span>${t.replace(/ $/,'&nbsp;')}</span>`).join('');$('fx').innerHTML=s.fx();
+ $('th').innerHTML=`<tr>${sides().map(k=>`<th class="${k}">x</th><th class="${k}">${s.head}</th>`).join('')}</tr>`;
+ $('side').innerHTML=[['l','จากซ้าย'],['b','ทั้งสองข้าง'],['r','จากขวา']].map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===st.side}">${t}</button>`).join('');
+ $('zoom').hidden=!s.zoom;$('zoom').setAttribute('aria-pressed',st.zoom);
+ $('show').textContent=st.show?'ซ่อนข้อสรุป':'ดูข้อสรุป';$('ans').hidden=!st.show;$('ans').innerHTML=st.show?s.ans():'';
+ panel();draw();
+}
+function opts(){
+ const s=cur();
+ $('opt').innerHTML=s.id==='value'?['f(a) = L','f(a) ไม่นิยาม','f(a) ≠ L'].map((t,i)=>`<button data-c="${i}" aria-pressed="${i===st.c}">${t}</button>`).join(''):s.id==='sides'?`<label for="k">กราฟฝั่งขวา<input type="range" id="k" min="0" max="3" step="0.5" value="${st.k}"></label>`:'';
+ $('opt').hidden=!$('opt').innerHTML;
+}
+function setU(u){st.u=Math.min(1,Math.max(0,u));st.max=Math.max(st.max,st.u);panel();draw()}
+function run(to,r){if(calm){goal=null;setU(to===1?next():to);return}goal=to;rate=r;last=performance.now();panel();requestAnimationFrame(tickF)}
+function tickF(t){if(goal===null)return;const n=st.u+rate*Math.max(0,t-last)/1000;last=t;if(n>=goal){const g=goal;goal=null;setU(g)}else{setU(n);requestAnimationFrame(tickF)}}
+const next=()=>cur().rows.map(uOf).find(v=>v>st.u+1e-4)??1;
+const stop=()=>{goal=null};
+const play=()=>{if(goal!==null){stop();panel();return}if(st.u>=1){st.u=0;st.max=0}run(1,.11)};
+const step=()=>{if(goal===null&&st.u<1)run(next(),.45)};
+const reset=()=>{stop();st.max=0;st.show=false;setU(0);full()};
+function go(i){stop();st={...st,s:i,side:S[i].side,zoom:false,show:false,u:S[i].slope?0:U0/3,max:0};st.max=st.u;opts();full()}
+const pick=i=>{history.replaceState(null,'','#'+S[i].id);go(i)};
+const reveal=()=>{st.show=!st.show;full()};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+$('side').onclick=e=>{const b=e.target.closest('button');if(b){st.side=b.dataset.k;full()}};
+$('opt').onclick=e=>{const b=e.target.closest('button');if(b){st.c=+b.dataset.c;opts();full()}};
+$('opt').oninput=e=>{st.k=+e.target.value;full()};
+$('tb').onclick=e=>{const r=e.target.closest('tr');if(r){stop();setU(uOf(+r.dataset.d))}};
+$('u').oninput=e=>{stop();setU(+e.target.value)};
+$('play').onclick=play;$('step').onclick=step;$('reset').onclick=reset;$('show').onclick=reveal;
+$('zoom').onclick=()=>{st.zoom=!st.zoom;full()};
+$('full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch?.(()=>{})};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const inp=e.target.tagName==='INPUT',btn=e.target.tagName==='BUTTON';
+ if(e.key>='1'&&e.key<='4')pick(+e.key-1);else if(e.key===' '&&!btn){e.preventDefault();play()}else if(e.key==='ArrowRight'&&!inp){e.preventDefault();step()}else if(e.key==='Enter'&&!btn)reveal();else if(e.key==='r')reset()});
+const fromHash=()=>S.findIndex(s=>'#'+s.id===location.hash);
+addEventListener('hashchange',()=>{const i=fromHash();if(i>=0)go(i)});
+const ro=new ResizeObserver(draw);ro.observe($('g'));
+go(Math.max(0,fromHash()));
+}</script></body></html>
