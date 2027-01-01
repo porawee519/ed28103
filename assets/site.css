@@ -162,3 +162,5 @@ details.key>div{padding:6px 18px 14px}
 p>.katex{white-space:normal}.scroll-m{overflow-x:auto}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{body{background:#fff;font-size:12.5pt;line-height:1.5}.top,.brandbar,.main,.crumb,.acts,.aside,.pn,.foot,.skip{display:none!important}.two{display:block}.sheet{padding:0;max-width:none}.box,.slide,.q,.fig{break-inside:avoid}.who{display:block;margin:10px 0 4px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:16mm}}
+
+[hidden]{display:none!important}
