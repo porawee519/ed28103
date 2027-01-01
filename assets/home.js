@@ -1,11 +1,18 @@
-// เส้นตัดกลายเป็นเส้นสัมผัสของ y = x² ที่ P(1, 1)
+// ลิมิตที่อนันต์: f(x) = (2x + 1)/x เข้าใกล้ 2 เมื่อ x มากขึ้น แกน x ย่อลงให้เห็นจุดที่เลือกเสมอ
 (()=>{
-const s=document.getElementById('sec'),q=document.getElementById('q'),ql=document.getElementById('ql'),r=document.getElementById('h'),o=document.getElementById('slope'),hv=document.getElementById('hv');
-const X=x=>40+(x+.4)*130,Y=y=>247.2-(y+.4)*43;
+const $=i=>document.getElementById(i),r=$('xs'),f=x=>2+1/x,L=44,R=412,B=226,Y=y=>B-y*50;
+const fmt=(v,d)=>v.toLocaleString('en-US',{maximumFractionDigits:d});
 function draw(){
- const t=+r.value/100,h=+(1.2*Math.pow(10,-3*t)).toPrecision(2),x=1+h,m=2+h,l=v=>1+m*(v-1);
- s.setAttribute('x1',X(.32));s.setAttribute('y1',Y(l(.32)));s.setAttribute('x2',X(2.3));s.setAttribute('y2',Y(l(2.3)));
- q.setAttribute('cx',X(x));q.setAttribute('cy',Y(x*x));ql.setAttribute('x',X(x)-14);ql.setAttribute('y',Y(x*x)-9);ql.style.opacity=h<.12?0:1;
- hv.textContent=+h.toPrecision(2);o.textContent=+(m).toFixed(4)}
+ const t=+r.value/20,x=+(10**t).toPrecision(2),W=x*1.25,X=v=>L+v/W*(R-L);
+ const p=10**Math.floor(Math.log10(W)),m=W/p,h=(m<2?.5:m<5?1:2)*p;
+ let g='',k='';for(const y of[1,2,3,4])g+=`<path d="M${L} ${Y(y)}H${R}"/>`;
+ for(let v=h;v<=W*1.0001;v+=h){g+=`<path d="M${X(v)} 8V${B}"/>`;if(X(v)<R-(fmt(v,1).length*3.6)+6)k+=`<text x="${X(v)}" y="248">${fmt(v,1)}</text>`}
+ $('grid').innerHTML=g;$('ticks').innerHTML=k;
+ let d='';for(let q=L;q<=R;q+=.5){const v=(q-L)/(R-L)*W;if(v>0&&f(v)<=4.35)d+=(d?'L':'M')+q+' '+Y(f(v)).toFixed(2)}
+ $('curve').setAttribute('d',d);$('drop').setAttribute('d',`M${X(x)} ${Y(f(x))+9}V${B}`);
+ $('pt').setAttribute('cx',X(x));$('pt').setAttribute('cy',Y(f(x)));
+ $('xv').textContent=fmt(x,1);
+ const e=1/x,n=Math.max(0,Math.ceil(-Math.log10(e)))+1,s=+f(x).toFixed(n);$('fx').textContent=(Math.abs(s-f(x))>1e-12?'≈ ':'')+fmt(s,n);
+ r.setAttribute('aria-valuetext','x เท่ากับ '+fmt(x,1))}
 r.addEventListener('input',draw);draw();
 })();
